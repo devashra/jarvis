@@ -1,0 +1,238 @@
+{
+  "language": "pt",
+  "duration": 10.432,
+  "text": "Um buraco negro é uma região do espaço onde a gravidade é tão forte que nem a luz consegue escapar. Ao redor dele, o gás forma um disco brilhante que gira velocidades enormes.",
+  "captions": [
+    {
+      "text": " Um",
+      "startMs": 0,
+      "endMs": 100,
+      "timestampMs": 50,
+      "confidence": 0.878
+    },
+    {
+      "text": " buraco",
+      "startMs": 100,
+      "endMs": 420,
+      "timestampMs": 260,
+      "confidence": 0.996
+    },
+    {
+      "text": " negro",
+      "startMs": 420,
+      "endMs": 740,
+      "timestampMs": 580,
+      "confidence": 0.992
+    },
+    {
+      "text": " é",
+      "startMs": 740,
+      "endMs": 900,
+      "timestampMs": 820,
+      "confidence": 0.997
+    },
+    {
+      "text": " uma",
+      "startMs": 900,
+      "endMs": 1000,
+      "timestampMs": 950,
+      "confidence": 0.997
+    },
+    {
+      "text": " região",
+      "startMs": 1000,
+      "endMs": 1320,
+      "timestampMs": 1160,
+      "confidence": 0.998
+    },
+    {
+      "text": " do",
+      "startMs": 1320,
+      "endMs": 1500,
+      "timestampMs": 1410,
+      "confidence": 0.984
+    },
+    {
+      "text": " espaço",
+      "startMs": 1500,
+      "endMs": 1780,
+      "timestampMs": 1640,
+      "confidence": 0.998
+    },
+    {
+      "text": " onde",
+      "startMs": 1780,
+      "endMs": 2260,
+      "timestampMs": 2020,
+      "confidence": 0.829
+    },
+    {
+      "text": " a",
+      "startMs": 2260,
+      "endMs": 2360,
+      "timestampMs": 2310,
+      "confidence": 0.995
+    },
+    {
+      "text": " gravidade",
+      "startMs": 2360,
+      "endMs": 2920,
+      "timestampMs": 2640,
+      "confidence": 0.992
+    },
+    {
+      "text": " é",
+      "startMs": 2920,
+      "endMs": 3060,
+      "timestampMs": 2990,
+      "confidence": 0.998
+    },
+    {
+      "text": " tão",
+      "startMs": 3060,
+      "endMs": 3240,
+      "timestampMs": 3150,
+      "confidence": 0.998
+    },
+    {
+      "text": " forte",
+      "startMs": 3240,
+      "endMs": 3680,
+      "timestampMs": 3460,
+      "confidence": 0.999
+    },
+    {
+      "text": " que",
+      "startMs": 3680,
+      "endMs": 3940,
+      "timestampMs": 3810,
+      "confidence": 0.91
+    },
+    {
+      "text": " nem",
+      "startMs": 3940,
+      "endMs": 4120,
+      "timestampMs": 4030,
+      "confidence": 0.996
+    },
+    {
+      "text": " a",
+      "startMs": 4120,
+      "endMs": 4300,
+      "timestampMs": 4210,
+      "confidence": 0.998
+    },
+    {
+      "text": " luz",
+      "startMs": 4300,
+      "endMs": 4440,
+      "timestampMs": 4370,
+      "confidence": 0.999
+    },
+    {
+      "text": " consegue",
+      "startMs": 4440,
+      "endMs": 4840,
+      "timestampMs": 4640,
+      "confidence": 0.996
+    },
+    {
+      "text": " escapar.",
+      "startMs": 4840,
+      "endMs": 5500,
+      "timestampMs": 5170,
+      "confidence": 0.994
+    },
+    {
+      "text": " Ao",
+      "startMs": 5860,
+      "endMs": 6000,
+      "timestampMs": 5930,
+      "confidence": 0.909
+    },
+    {
+      "text": " redor",
+      "startMs": 6000,
+      "endMs": 6360,
+      "timestampMs": 6180,
+      "confidence": 0.997
+    },
+    {
+      "text": " dele,",
+      "startMs": 6360,
+      "endMs": 6620,
+      "timestampMs": 6490,
+      "confidence": 0.995
+    },
+    {
+      "text": " o",
+      "startMs": 6920,
+      "endMs": 7000,
+      "timestampMs": 6960,
+      "confidence": 0.995
+    },
+    {
+      "text": " gás",
+      "startMs": 7000,
+      "endMs": 7220,
+      "timestampMs": 7110,
+      "confidence": 0.923
+    },
+    {
+      "text": " forma",
+      "startMs": 7220,
+      "endMs": 7500,
+      "timestampMs": 7360,
+      "confidence": 0.976
+    },
+    {
+      "text": " um",
+      "startMs": 7500,
+      "endMs": 7620,
+      "timestampMs": 7560,
+      "confidence": 0.997
+    },
+    {
+      "text": " disco",
+      "startMs": 7620,
+      "endMs": 7920,
+      "timestampMs": 7770,
+      "confidence": 0.992
+    },
+    {
+      "text": " brilhante",
+      "startMs": 7920,
+      "endMs": 8460,
+      "timestampMs": 8190,
+      "confidence": 0.996
+    },
+    {
+      "text": " que",
+      "startMs": 8460,
+      "endMs": 8700,
+      "timestampMs": 8580,
+      "confidence": 0.975
+    },
+    {
+      "text": " gira",
+      "startMs": 8700,
+      "endMs": 8960,
+      "timestampMs": 8830,
+      "confidence": 0.995
+    },
+    {
+      "text": " velocidades",
+      "startMs": 8960,
+      "endMs": 9660,
+      "timestampMs": 9310,
+      "confidence": 0.96
+    },
+    {
+      "text": " enormes.",
+      "startMs": 9660,
+      "endMs": 10320,
+      "timestampMs": 9990,
+      "confidence": 0.996
+    }
+  ]
+}

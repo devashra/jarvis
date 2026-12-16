@@ -1,0 +1,14 @@
+{
+  "_comment": "Servidores MCP oficiais que exigem autenticação. DESATIVADOS até autorização do Daniel. Para ativar, mova o bloco para .mcp.json e defina a credencial em variável de ambiente (nunca no Git).",
+  "mcpServers": {
+    "github": {
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "headers": {"Authorization": "Bearer ${GITHUB_PERSONAL_ACCESS_TOKEN}"}
+    },
+    "supabase": {"type": "http", "url": "https://mcp.supabase.com/mcp?read_only=true"},
+    "vercel": {"type": "http", "url": "https://mcp.vercel.com"},
+    "cloudflare-docs": {"type": "http", "url": "https://docs.mcp.cloudflare.com/mcp"},
+    "cloudflare-bindings": {"type": "http", "url": "https://bindings.mcp.cloudflare.com/mcp"}
+  }
+}

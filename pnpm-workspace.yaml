@@ -1,0 +1,12 @@
+packages:
+  - "apps/*"
+# Segurança de cadeia de suprimentos: só aceita versões publicadas há pelo menos 7 dias (em minutos).
+minimumReleaseAge: 10080
+# Scripts de instalação ficam bloqueados, exceto os auditados abaixo.
+onlyBuiltDependencies:
+  - esbuild
+  - "@remotion/compositor-linux-x64-gnu"
+  - sharp
+# Correções de segurança em dependências transitivas (pnpm audit)
+overrides:
+  "semver@>=7.0.0 <7.8.6": ">=7.8.6"

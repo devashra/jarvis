@@ -1,0 +1,43 @@
+# Stack local/servidor do JARVIS. Portas ligadas só em 127.0.0.1 (não expostas à internet).
+# Senhas vêm do .env (nunca versionado). Uso: docker compose up -d
+services:
+  api:
+    build: .
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      JARVIS_DATA_DIR: /app/data
+      JARVIS_OLLAMA_BASE_URL: http://ollama:11434/v1
+    volumes:
+      - jarvis-data:/app/data
+      - ./models:/app/models:ro
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on: [postgres, valkey]
+    restart: unless-stopped
+
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: jarvis
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env}
+      POSTGRES_DB: jarvis
+    volumes: [pg-data:/var/lib/postgresql/data]
+    ports: ["127.0.0.1:5432:5432"]
+    restart: unless-stopped
+
+  valkey:  # alternativa 100% open source (BSD) ao Redis, para filas e cache
+    image: valkey/valkey:8-alpine
+    ports: ["127.0.0.1:6379:6379"]
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:latest
+    profiles: [local-llm]
+    volumes: [ollama:/root/.ollama]
+    ports: ["127.0.0.1:11434:11434"]
+
+volumes:
+  jarvis-data:
+  pg-data:
+  ollama:

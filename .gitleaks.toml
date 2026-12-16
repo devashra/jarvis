@@ -1,0 +1,6 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Artefatos gerados localmente (não versionados)"
+paths = ['''\.next/''', '''node_modules/''', '''\.venv/''', '''models/''', '''output/''', '''(^|/)\.env$''']  # .env é local e ignorado pelo Git

@@ -1,0 +1,92 @@
+# Catálogo de provedores de IA do JARVIS.
+# Todos começam DESATIVADOS. Para ativar: coloque a chave no .env (nunca no Git) e inclua o nome
+# em JARVIS_ENABLED_PROVIDERS. Preços em USD por 1 milhão de tokens (price_in/price_out); ausente = desconhecido, e o
+# controle de custos trata como PAGO (bloqueado enquanto o orçamento for R$ 0).
+# Confira os preços oficiais antes de habilitar: eles mudam com frequência.
+
+[providers.offline]
+kind = "offline"
+description = "Motor determinístico local, sem IA real. Usado em testes e como último recurso."
+capabilities = ["chat"]
+price_in = 0.0
+price_out = 0.0
+
+[providers.ollama]
+kind = "openai_compat"
+base_url_env = "JARVIS_OLLAMA_BASE_URL"
+default_base_url = "http://localhost:11434/v1"
+default_model = "jarvis-qwen3-1.7b"  # criado a partir do GGUF oficial Qwen/Qwen3-1.7B-GGUF (Apache-2.0)
+capabilities = ["chat", "code", "private"]
+price_in = 0.0
+price_out = 0.0
+description = "Modelos locais (gratuitos). Requer o servidor Ollama rodando."
+
+[providers.openai]
+kind = "openai_compat"
+key_env = "OPENAI_API_KEY"
+default_base_url = "https://api.openai.com/v1"
+default_model = "gpt-5-mini"
+capabilities = ["chat", "code", "vision", "reasoning"]
+
+[providers.anthropic]
+kind = "anthropic"
+key_env = "ANTHROPIC_API_KEY"
+default_model = "claude-sonnet-5-5"
+capabilities = ["chat", "code", "vision", "reasoning", "long_context"]
+
+[providers.gemini]
+kind = "gemini"
+key_env = "GEMINI_API_KEY"
+default_model = "gemini-2.5-flash"
+capabilities = ["chat", "vision", "long_context"]
+description = "Possui camada gratuita com limites de requisições; verifique os termos atuais."
+
+[providers.deepseek]
+kind = "openai_compat"
+key_env = "DEEPSEEK_API_KEY"
+default_base_url = "https://api.deepseek.com/v1"
+default_model = "deepseek-chat"
+capabilities = ["chat", "code", "reasoning"]
+
+[providers.groq]
+kind = "openai_compat"
+key_env = "GROQ_API_KEY"
+default_base_url = "https://api.groq.com/openai/v1"
+default_model = "llama-3.3-70b-versatile"
+capabilities = ["chat", "fast"]
+description = "Possui camada gratuita com limites; verifique os termos atuais."
+
+[providers.openrouter]
+kind = "openai_compat"
+key_env = "OPENROUTER_API_KEY"
+default_base_url = "https://openrouter.ai/api/v1"
+default_model = "openrouter/auto"
+capabilities = ["chat", "code"]
+
+[providers.huggingface]
+kind = "openai_compat"
+key_env = "HF_TOKEN"
+default_base_url = "https://router.huggingface.co/v1"
+default_model = "meta-llama/Llama-3.1-8B-Instruct"
+capabilities = ["chat"]
+
+# --- Provedores de mídia (adaptadores preparados, NÃO operacionais) ---
+[media.elevenlabs]
+key_env = "ELEVENLABS_API_KEY"
+capabilities = ["tts"]
+status = "preparado, desativado"
+
+[media.kling]
+key_env = "KLING_API_KEY"
+capabilities = ["video_generation"]
+status = "preparado, desativado"
+
+[media.leonardo]
+key_env = "LEONARDO_API_KEY"
+capabilities = ["image_generation"]
+status = "preparado, desativado"
+
+[media.openai_realtime]
+key_env = "OPENAI_API_KEY"
+capabilities = ["realtime_voice"]
+status = "preparado, desativado"

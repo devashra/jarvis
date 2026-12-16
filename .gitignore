@@ -1,0 +1,33 @@
+# Segredos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.claude/settings.local.json
+
+# Ambientes e dependências
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+
+# Modelos e dados (baixados pelo instalador)
+models/
+data/
+output/
+apps/studio/out/
+apps/web/.next/
+apps/web/out/
+test-results/
+playwright-report/
+
+# Material de teste grande (gerado/baixado pelo instalador)
+assets/test/*.avi
+assets/test/*.mp4
+assets/test/*.wav
+apps/studio/public/narration.wav
+reports/
