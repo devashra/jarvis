@@ -39,3 +39,6 @@ Planeje (superpowers:writing-plans) → teste primeiro (superpowers:test-driven-
 revise (code-review, pr-review-toolkit) → audite (`scripts/security_scan.sh`) → atualize `docs/TEST_REPORT.md`.
 Em falhas: investigue a causa (superpowers:systematic-debugging), corrija e rode de novo só o que falhou.
 Registre progresso em `docs/PROGRESS.md` para retomar em novas sessões.
+
+## Vídeos com qualidade
+Antes de criar um vídeo, leia `docs/ANIMATION_TOOLKIT.md` e as skills `motionmaxxing`, `motion-design` e `hyperframes`. O modelo de referência é `apps/studio/src/films/buraco-negro/` (shader próprio, legendas no ritmo da fala, trilha gerada por `films/buraco-negro/build_audio.py`). Renderize com concorrência 1 e olhe os quadros antes de entregar.

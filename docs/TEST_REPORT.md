@@ -61,3 +61,8 @@ amostra `vtest.avi` do repositório oficial do OpenCV (Apache-2.0). Nenhum mater
 bash scripts/run_all_tests.sh      # PW_CHROMIUM=<chromium> se o Playwright não baixar navegadores
 bash scripts/security_scan.sh
 ```
+
+## Kit de animação (17/12/2026, 00:10)
+- pytest 16 aprovados (novo: transcrição de MP4); Vitest 3; Playwright 4 (com PW_CHROMIUM); tsc do studio ok.
+- security_scan.sh: APROVADO (Ruff, mypy, Gitleaks, Semgrep 0, Trivy 0 no código do JARVIS, pnpm audit 0).
+- Testes reais: Blender Cycles 2,6 s; EffectCraft render-frame 13 ms; HyperFrames MP4 1080x1920 10 s; WhisperX 75 palavras alinhadas; skills find/add ok; filme "Buraco negro" 31,8 s, -14,2 LUFS, quadros revisados.

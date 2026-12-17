@@ -55,3 +55,6 @@ _Executada em 16/12/2026 com `bash scripts/security_scan.sh` → **APROVADO** (r
 A01 controle de acesso: API local sem autenticação ⇒ **não expor publicamente** antes de adicionar autenticação (pendente).
 A02 criptografia: HTTPS ficará a cargo do provedor (Cloudflare/Vercel). A03 injeção: sem SQL dinâmico (parâmetros), sem shell.
 A05 configuração: portas em 127.0.0.1. A06 componentes vulneráveis: scans automatizados. A09 logs: structlog sem segredos.
+
+## Auditoria do kit de animação (16/12/2026)
+Li os 20 repositórios antes de instalar. Nenhum instalador executa código remoto. As APIs pagas citadas (ElevenLabs, OpenAI, Gemini, Pexels) só são chamadas com chave configurada, e nenhuma chave existe. A telemetria do HyperFrames e do pyannote está desligada, e o host otel.pyannote.ai continua bloqueado. Detalhes em `docs/ANIMATION_TOOLKIT.md`.

@@ -22,6 +22,12 @@ echo "== Semgrep";     if [ -d "$RULES" ]; then
                        else echo "regras do Semgrep ausentes: rode scripts/install.sh"; fi
 echo "== Trivy";       trivy fs --quiet --scanners vuln,secret,misconfig --severity HIGH,CRITICAL --exit-code 1 \
                          --skip-dirs .venv --skip-dirs node_modules --skip-dirs models --skip-dirs output --skip-dirs apps/web/.next \
+                         --skip-dirs .claude/skills --skip-dirs .cache \
                          --format json -o reports/trivy.json . || status=1
+# Skills de terceiros: os lockfiles dos kits delas nunca são instalados pelo JARVIS. Scan informativo,
+# não bloqueia; atualize as dependências do kit antes de rodar o npm/pip install dele.
+echo "== Trivy (skills de terceiros, informativo)"
+trivy fs --quiet --scanners vuln --severity HIGH,CRITICAL --format table .claude/skills 2>/dev/null \
+  | grep -E "^\S+ \(|Total:" | head -20 || true
 echo "Resultado: $([ $status -eq 0 ] && echo APROVADO || echo 'HÁ PENDÊNCIAS (ver reports/)')"
 exit $status

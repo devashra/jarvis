@@ -1,6 +1,7 @@
 import {Composition, staticFile} from 'remotion';
 import {ScienceShort, scienceSchema, calculateScienceMetadata} from './ScienceShort';
 import {Planet3D} from './Planet3D';
+import {BuracoNegro, BN_DURATION_S} from './films/buraco-negro/BuracoNegro';
 
 const defaults = {
   title: 'O que é um buraco negro?',
@@ -34,6 +35,15 @@ export const RemotionRoot: React.FC = () => (
       durationInFrames={330}
       defaultProps={defaults}
       calculateMetadata={calculateScienceMetadata}
+    />
+    {/* Filme de ciência com direção de arte: lente gravitacional real, pós-processamento e trilha sincronizada */}
+    <Composition
+      id="BuracoNegro"
+      component={BuracoNegro}
+      width={1080}
+      height={1920}
+      fps={30}
+      durationInFrames={Math.ceil(BN_DURATION_S * 30)}
     />
     <Composition id="Planet3D" component={Planet3D} width={1080} height={1920} fps={30} durationInFrames={150} />
   </>

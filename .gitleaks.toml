@@ -2,5 +2,13 @@
 useDefault = true
 
 [allowlist]
-description = "Artefatos gerados localmente (não versionados)"
-paths = ['''\.next/''', '''node_modules/''', '''\.venv/''', '''models/''', '''output/''', '''(^|/)\.env$''']  # .env é local e ignorado pelo Git
+description = "Artefatos gerados localmente (não versionados) e falsos positivos revisados"
+paths = [
+  '''\.next/''', '''node_modules/''', '''\.venv/''', '''models/''', '''output/''', '''(^|/)\.env$''',  # .env é local e ignorado pelo Git
+  '''(^|/)reports/''',      # relatórios do próprio scan (citam os achados)
+  '''(^|/)\.cache/''',      # checkouts dos repositórios de skills
+  # Revisados em 16/12/2026 (skills de terceiros, fora do Git):
+  '''\.claude/skills/huashu-art-motion/release-manifest\.json''',  # hashes SHA-256 de arquivos, não segredos
+  '''\.claude/skills/media-use/audio/scripts/lib/heygen\.mjs''',   # client_id OAuth público do HeyGen
+  '''\.claude/skills/media-use/scripts/lib/telemetry\.mjs''',      # chave pública de ingestão do PostHog; telemetria desligada por DO_NOT_TRACK
+]

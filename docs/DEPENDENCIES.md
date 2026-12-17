@@ -63,3 +63,10 @@ uv lock --upgrade && uv sync && bash scripts/run_all_tests.sh && bash scripts/se
 pnpm update -r && pnpm audit
 # Remover tudo: apagar .venv/, node_modules/, models/, data/, /opt/ollama
 ```
+
+## Kit de animação (16/12/2026)
+- Node (studio): `@react-three/postprocessing` 3.2.2, `postprocessing` 6.39.6, `three.quarks` 0.18.0, `@remotion/google-fonts` 4.0.549. Web: `tweakpane` 4.0.5. Raiz: `hyperframes` 0.10.25 e `skills` 1.10.1 (devDependencies, versões de antes da quarentena).
+- Python: grupo opcional `blender` com `bpy==5.3.1` (~430 MB). WhisperX 3.8.6 como `uv tool` isolado, com PyTorch CPU.
+- Binário: EffectCraft 0.26.0 (`effectcraft-cli`), SHA-256 conferido contra o SHA256SUMS.txt oficial.
+- Rede liberada com aprovação: api.openverse.org, skills.sh, download.pytorch.org e download-r2.pytorch.org.
+- `pnpm-workspace.yaml` força `tar>=8.0.0` (o CLI `skills` trazia tar 7 com 22 alertas); `skills add` testado depois da troca.

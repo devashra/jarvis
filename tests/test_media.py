@@ -23,6 +23,30 @@ def test_transcription_with_word_timestamps(tmp):
     assert (tmp / "c.srt").read_text().startswith("1\n00:00:00")
 
 
+@need(MODELS / "faster-whisper-small" / "model.bin")
+@need(ASSETS / "synthetic_narration.wav")
+def test_transcription_accepts_video_container(tmp):
+    """Regressão: MP4 com áudio precisa ser transcrito (antes falhava no soundfile)."""
+    mp4 = tmp / "v.mp4"
+    ffmpeg.run(
+        [
+            "-f",
+            "lavfi",
+            "-i",
+            "color=c=black:s=320x240:d=11",
+            "-i",
+            ffmpeg.p(ASSETS / "synthetic_narration.wav"),
+            "-shortest",
+            "-c:v",
+            "libx264",
+            "-c:a",
+            "aac",
+            ffmpeg.p(mp4),
+        ]
+    )
+    assert "buraco negro" in transcribe.transcribe(mp4)["text"].lower()
+
+
 @need(ASSETS / "synthetic_noisy.wav")
 def test_denoise_and_loudness_normalization(tmp):
     before = audio.snr_estimate(ASSETS / "synthetic_noisy.wav")

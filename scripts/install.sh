@@ -41,6 +41,11 @@ fetch_verified() { # repo versão arquivo checksums binário
 have gitleaks || fetch_verified gitleaks/gitleaks 8.30.1 gitleaks_8.30.1_linux_x64.tar.gz gitleaks_8.30.1_checksums.txt gitleaks
 have trivy || fetch_verified aquasecurity/trivy 0.77.0 trivy_0.77.0_Linux-64bit.tar.gz trivy_0.77.0_checksums.txt trivy
 have semgrep || uv tool install semgrep
+# EffectCraft (compositor de motion graphics em Rust, item 17 do kit de animação), binário oficial com checksum
+EC=effectcraft-0.26.0-linux-x86_64
+if ! have effectcraft-cli && [ "$(uname -m)" = x86_64 ]; then
+  fetch_verified storytold/effectcraft 0.26.0 "$EC.tar.gz" SHA256SUMS.txt "$EC/bin/effectcraft-cli" && ln -sf "$TOOLS/$EC/bin/effectcraft-cli" "$TOOLS/effectcraft-cli"
+fi
 [ -d "$CACHE/semgrep-rules" ] || git clone -q --depth 1 https://github.com/semgrep/semgrep-rules "$CACHE/semgrep-rules"
 
 log "6/9 Modelos de IA locais (gratuitos, verificados por SHA-256)"
@@ -84,6 +89,13 @@ log "8/9 Material de teste sintético e Skills do projeto"
 [ -f assets/test/synthetic_16x9.mp4 ] || { [ -n "${SKIP_MODELS:-}" ] || uv run python scripts/make_test_assets.py; }
 [ -f assets/test/opencv_vtest.avi ] || curl -sSfL -o assets/test/opencv_vtest.avi https://raw.githubusercontent.com/opencv/opencv/4.x/samples/data/vtest.avi
 uv run python scripts/build_skills.py
+bash scripts/install_skills.sh
+# Ferramentas de animação opcionais (ver docs/ANIMATION_TOOLKIT.md)
+if [ -n "${WITH_BLENDER:-}" ]; then uv sync --group blender; fi
+if [ -n "${WITH_WHISPERX:-}" ] && ! have whisperx; then
+  UV_EXCLUDE_NEWER=2026-12-09T00:00:00Z uv tool install whisperx==3.8.6 --python 3.13 \
+    --index https://download.pytorch.org/whl/cpu --index-strategy unsafe-best-match
+fi
 if have claude; then
   claude plugin marketplace add anthropics/claude-plugins-official --scope project >/dev/null 2>&1 || true
   for p in superpowers frontend-design context7 security-guidance plugin-dev agent-sdk-dev skill-creator \

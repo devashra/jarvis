@@ -8,5 +8,9 @@
     "web:dev": "pnpm --filter @jarvis/web dev",
     "web:build": "pnpm --filter @jarvis/web build",
     "test": "pnpm -r test"
+  },
+  "devDependencies": {
+    "hyperframes": "0.10.25",
+    "skills": "1.10.1"
   }
 }

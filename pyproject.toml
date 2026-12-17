@@ -55,6 +55,10 @@ bi = [
   "reportlab>=4.4",
   "statsmodels>=0.14",
 ]
+# Blender headless (bpy) para as skills blender-*: opcional, ~430 MB. Instale com: uv sync --group blender
+blender = [
+  "bpy==5.3.1",
+]
 quality = [
   "ruff>=0.13",
   "pytest>=8.4",

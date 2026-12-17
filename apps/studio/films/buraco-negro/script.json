@@ -1,0 +1,15 @@
+{
+  "voice": "pm_alex",
+  "speed": 1.0,
+  "lead_s": 0.9,
+  "lines": [
+    {"id": "l1", "gap_after": 0.35, "text": "Perto de um buraco negro, o tempo passa mais devagar."},
+    {"id": "l2", "gap_after": 0.9,  "text": "Uma hora ali pode valer anos aqui fora."},
+    {"id": "l3", "gap_after": 0.6,  "text": "A gravidade é tão forte que nem a luz consegue escapar."},
+    {"id": "l4", "gap_after": 0.35, "text": "Esse anel é gás girando quase na velocidade da luz."},
+    {"id": "l5", "gap_after": 0.7,  "text": "O lado que vem na nossa direção brilha mais forte."},
+    {"id": "l6", "gap_after": 0.35, "text": "E a luz que passa perto faz uma curva."},
+    {"id": "l7", "gap_after": 0.9,  "text": "Por isso enxergamos a parte de trás do disco."},
+    {"id": "l8", "gap_after": 1.6,  "text": "Em 2019, a humanidade fotografou um pela primeira vez."}
+  ]
+}

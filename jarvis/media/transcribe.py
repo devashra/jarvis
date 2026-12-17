@@ -33,9 +33,20 @@ def _model(name: str):
 def transcribe(audio: str | Path, language: str | None = "pt") -> dict:
     # Decodifica com librosa (via soundfile/ffmpeg) para não depender da API do PyAV,
     # que mudou em versões recentes e quebra o decode_audio do faster-whisper 1.2.1.
-    import librosa
+    import tempfile
 
-    samples, _ = librosa.load(str(audio), sr=16000, mono=True)
+    import librosa
+    import soundfile as sf
+
+    try:
+        samples, _ = librosa.load(str(audio), sr=16000, mono=True)
+    except sf.LibsndfileError:
+        # contêineres de vídeo (MP4, MOV, MKV): extrai a trilha com FFmpeg antes
+        from jarvis.media.ffmpeg import extract_audio
+
+        with tempfile.TemporaryDirectory() as tmp:
+            wav = extract_audio(audio, Path(tmp) / "audio.wav")
+            samples, _ = librosa.load(str(wav), sr=16000, mono=True)
     segments, info = _model(settings.whisper_model).transcribe(
         samples, language=language, word_timestamps=True, vad_filter=True
     )
