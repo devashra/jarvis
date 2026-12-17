@@ -90,6 +90,7 @@ log "8/9 Material de teste sintético e Skills do projeto"
 [ -f assets/test/opencv_vtest.avi ] || curl -sSfL -o assets/test/opencv_vtest.avi https://raw.githubusercontent.com/opencv/opencv/4.x/samples/data/vtest.avi
 uv run python scripts/build_skills.py
 bash scripts/install_skills.sh
+bash scripts/install_animation_kits.sh   # 55 estilos (docs/ANIMATION_STYLES.md)
 # Ferramentas de animação opcionais (ver docs/ANIMATION_TOOLKIT.md)
 if [ -n "${WITH_BLENDER:-}" ]; then uv sync --group blender; fi
 if [ -n "${WITH_WHISPERX:-}" ] && ! have whisperx; then

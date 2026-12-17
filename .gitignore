@@ -82,3 +82,7 @@ apps/studio/films/*/.work/
 apps/studio/public/tt/frames/
 apps/studio/public/tt/dial/
 apps/studio/public/tt/*.wav
+
+# Estúdio de vídeos (projetos, áudios e MP4 ficam fora do Git; só o README entra)
+VideoStudio/*
+!VideoStudio/README.md
