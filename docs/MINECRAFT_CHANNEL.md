@@ -1,6 +1,7 @@
-# Canal Minecraft (estética voxel): motor pronto, vídeo aguardando o comando do Daniel
+# Canal Minecraft (estética voxel)
 
-Estado em 17/12/2026: o motor está instalado e testado. **O vídeo do canal ainda não foi feito**: o Daniel pediu para aguardar o comando dele.
+Estado em 17/12/2026: **parte 1 entregue**: "A casa secreta", 1min26, 1080x1920, 30 fps, -14 LUFS. Código em `apps/voxel/casa-secreta/`.
+O render final levou 12 min nesta nuvem (motor próprio em three.js a 0,8 s por quadro, 3 processos), bem menos que a estimativa feita com o HyperFrames.
 
 ## O que já funciona
 - Skill base: `minecraft` do kit A (`docs/ANIMATION_STYLES.md`). Terreno em degraus com grama, flores e árvores; nuvens em blocos;

@@ -16,3 +16,4 @@
 - Roteador `jarvis-animation-styles` + guia `docs/ANIMATION_STYLES.md`. Pasta `VideoStudio/` (fora do Git).
 - Testes: 39/39 estilos do kit B; 10/13 skills rápidas do kit A (vox e anthropic lentos demais em CPU); motores stick-figure e zach-d-films geram quadros, falta a voz (`setup.sh --voice`).
 - Teste voxel pt-BR de 6 s entregue. **Vídeo do canal Minecraft (mínimo 1min10) aguarda o comando do Daniel** (plano e tempos em `docs/MINECRAFT_CHANNEL.md`).
+- 17/12/2026 (noite): vídeo "A casa secreta" (parte 1) entregue no PC, em `Canal Minecraft\finalizados`, com capa e TXT. Código em `apps/voxel/casa-secreta/`.
