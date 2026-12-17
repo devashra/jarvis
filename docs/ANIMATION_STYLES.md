@@ -116,4 +116,4 @@ npm run render -- 64 --final    # 2160x2700
 Medidos nesta nuvem (4 núcleos, sem GPU, WebGL por software):
 - 2D (GSAP/SVG): cerca de 3 s de render por segundo de vídeo.
 - 3D (three.js, sombras): de 30 s a 70 s de render por segundo de vídeo.
-- **Vídeo Minecraft de 30 s em 1080x1920:** ver `docs/MINECRAFT_CHANNEL.md`.
+- **Vídeo Minecraft de 70 s (mínimo para TikTok e Shorts) em 1080x1920:** ver `docs/MINECRAFT_CHANNEL.md`.
