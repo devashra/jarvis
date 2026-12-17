@@ -66,3 +66,11 @@ bash scripts/security_scan.sh
 - pytest 16 aprovados (novo: transcrição de MP4); Vitest 3; Playwright 4 (com PW_CHROMIUM); tsc do studio ok.
 - security_scan.sh: APROVADO (Ruff, mypy, Gitleaks, Semgrep 0, Trivy 0 no código do JARVIS, pnpm audit 0).
 - Testes reais: Blender Cycles 2,6 s; EffectCraft render-frame 13 ms; HyperFrames MP4 1080x1920 10 s; WhisperX 75 palavras alinhadas; skills find/add ok; filme "Buraco negro" 31,8 s, -14,2 LUFS, quadros revisados.
+
+## Kits de estilos de animação (17/12/2026)
+- `scripts/install_animation_kits.sh` executado do zero: 16 s (commits fixados, `npm ci --ignore-scripts`, GSAP com SHA-256 conferido).
+- Kit B (animation-styles, Remotion): **39/39** prévias renderizadas sem erro (18 s a 2 min 47 s cada).
+- Kit A (claude-animation-skills, HyperFrames): **10/13** skills rápidas renderizadas (graph, dan-koe, minimalistic-graphics, kurzgesagt, breakdown, low-poly, map-route, minecraft, ps2, roblox, sims → 11 com o teste pt-BR); `vox` e `anthropic` passaram de 25 min em CPU e foram interrompidos.
+- Motores: `zach-d-films` gera quadros com `GL=swiftshader` (5 s/quadro); `stick-figure` gera quadros; os vídeos completos precisam de `setup.sh --voice` (não instalado).
+- Teste voxel pt-BR: 6 s, 1080x1920, 30 fps, H.264; quadros conferidos; render de 5 min 40 s.
+- `security_scan.sh` não rodou por completo neste contêiner novo (gitleaks, semgrep e trivy não instalados); conferência manual de segredos no diff sem achados.

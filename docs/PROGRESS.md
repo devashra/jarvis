@@ -10,3 +10,9 @@
 3. Testar Compose/PostgreSQL+pgvector num ambiente que permita baixar imagens de contêiner.
 4. Importar a primeira exportação do TikTok Studio para `data/imports/tiktok/` e criar o painel real.
 5. Decidir quais APIs de IA habilitar e com qual orçamento.
+
+## 17/12/2026 — motor de estilos de animação e canal Minecraft
+- Instalados e fixados: claude-animation-skills (`e225238`, 16 skills) e animation-styles (`7f7afbd`, 39 estilos). Script: `scripts/install_animation_kits.sh`.
+- Roteador `jarvis-animation-styles` + guia `docs/ANIMATION_STYLES.md`. Pasta `VideoStudio/` (fora do Git).
+- Testes: 39/39 estilos do kit B; 10/13 skills rápidas do kit A (vox e anthropic lentos demais em CPU); motores stick-figure e zach-d-films geram quadros, falta a voz (`setup.sh --voice`).
+- Teste voxel pt-BR de 6 s entregue. **Vídeo de 30 s do canal Minecraft aguarda o comando do Daniel** (plano e tempos em `docs/MINECRAFT_CHANNEL.md`).
