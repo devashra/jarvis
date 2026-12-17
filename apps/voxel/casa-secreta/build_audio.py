@@ -14,7 +14,7 @@ SR = 48000
 TLN = json.loads((P / 'timeline.json').read_text())
 EV = json.loads((P / 'sfx_events.json').read_text())
 TL = EV['TL']
-DUR = TLN['duration'] + 0.3
+DUR = TL['credits']                 # sem tela de créditos: termina logo após o "PARTE 2?"
 N = int(DUR * SR)
 rng = np.random.default_rng(7)
 
@@ -73,6 +73,10 @@ vmask = np.abs(voice) > 1e-3
 k = int(0.25 * SR)
 duck = np.convolve(vmask.astype(float), np.ones(k) / k, mode='same')
 duck = np.clip(duck * 3, 0, 1)
+# ducking rápido para efeitos e ambiente (regra: nada por cima da narração)
+k2 = int(0.06 * SR)
+voice_on = np.convolve(vmask.astype(float), np.ones(int(0.35 * SR)), mode='same') > 0
+duck_fx = np.convolve(voice_on.astype(float), np.ones(k2) / k2, mode='same')
 
 # ------------------------------------------------------------------ efeitos
 sfx = buf()
@@ -274,14 +278,24 @@ put(nm, pad([116.54, 110 * 2, 155.56], 9.0, 0.22), 62.6)               # disson�
 put(nm, pad([55, 58.27], 5.6, 0.25), 71.7)                             # quase silêncio
 put(nm, pad([110, 116.54, 164.81], 5.5, 0.45), 77.3)                   # revelação
 put(nm, pad([110, 130.81, 164.81, 220], 5.0, 0.3), TL['credits'] - 1.0)
+nm *= 0.5
 nm[(tt > 73.0) & (tt < 77.25)] *= 0.35
 mus += nm
 # gancho: drone + subida
 put(mus, pad([55, 82.4, 110], 1.2, 0.5), 0)
-mus *= 1 - 0.55 * duck
-mus *= np.clip((DUR - tt) / 2.0, 0, 1)
+mus *= 1 - 0.85 * np.maximum(duck, duck_fx)
+mus *= np.clip((DUR - tt) / 1.2, 0, 1)
 
-mix = voice * 1.0 + sfx * 0.55 + amb * 1.0 + mus * 0.55
+sfx *= 1 - 0.95 * duck_fx                     # efeitos ~20 dB abaixo enquanto há fala
+amb *= 1 - 0.75 * duck_fx
+fade = np.clip((DUR - tt) / 0.35, 0, 1)
+mix = (voice * 1.0 + sfx * 0.55 + amb * 1.0 + mus * 0.55) * fade
+bed = (sfx * 0.55 + amb + mus * 0.55)
+for L in TLN['lines']:
+    a, b = int(L['start'] * SR), int(L['end'] * SR)
+    rv = np.sqrt(np.mean(voice[a:b] ** 2)); rb = np.sqrt(np.mean(bed[a:b] ** 2))
+    rs = [20*np.log10(np.sqrt(np.mean(x[a:b]**2))+1e-9) for x in (sfx*0.55, amb, mus*0.55)]
+    print(f"[sfx {rs[0]:.0f} amb {rs[1]:.0f} mus {rs[2]:.0f}] fala {L['i']:2d}: voz {20*np.log10(rv+1e-9):6.1f} dB, fundo {20*np.log10(rb+1e-9):6.1f} dB, margem {20*np.log10((rv+1e-9)/(rb+1e-9)):5.1f} dB")
 mix = np.tanh(mix * 0.9) / 0.9
 st = np.stack([mix, mix], axis=1)
 # um pouco de largura estéreo no ambiente

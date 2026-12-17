@@ -17,3 +17,4 @@
 - Testes: 39/39 estilos do kit B; 10/13 skills rápidas do kit A (vox e anthropic lentos demais em CPU); motores stick-figure e zach-d-films geram quadros, falta a voz (`setup.sh --voice`).
 - Teste voxel pt-BR de 6 s entregue. **Vídeo do canal Minecraft (mínimo 1min10) aguarda o comando do Daniel** (plano e tempos em `docs/MINECRAFT_CHANNEL.md`).
 - 17/12/2026 (noite): vídeo "A casa secreta" (parte 1) entregue no PC, em `Canal Minecraft\finalizados`, com capa e TXT. Código em `apps/voxel/casa-secreta/`.
+- 17/12/2026 (noite): v2 da "Casa secreta" a pedido do Daniel: sem tela de créditos (termina no "PARTE 2?", 1min22) e efeitos/música com ducking forte (voz 15,5 dB ou mais acima em todas as falas). Salva como `minecraft_casa_secreta_parte1_v2.mp4` em `finalizados`. As duas regras valem para todos os vídeos (CLAUDE.md).

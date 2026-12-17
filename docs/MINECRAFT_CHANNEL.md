@@ -1,6 +1,6 @@
 # Canal Minecraft (estética voxel)
 
-Estado em 17/12/2026: **parte 1 entregue**: "A casa secreta", 1min26, 1080x1920, 30 fps, -14 LUFS. Código em `apps/voxel/casa-secreta/`.
+Estado em 17/12/2026: **parte 1 entregue (v2)**: "A casa secreta", 1min22, sem créditos e com a narração sempre acima dos efeitos, 1080x1920, 30 fps, -14 LUFS. Código em `apps/voxel/casa-secreta/`.
 O render final levou 12 min nesta nuvem (motor próprio em three.js a 0,8 s por quadro, 3 processos), bem menos que a estimativa feita com o HyperFrames.
 
 ## O que já funciona
@@ -34,6 +34,8 @@ Tema pedido: um jogador encontra um terreno vazio e constrói uma casa secreta b
 - No PC do Daniel com placa de vídeo o render cai para poucos minutos (WebGL por hardware), mas o ambiente ainda não foi instalado lá.
 
 ## Regras do canal
+- **Sem tela de créditos nem cartão final (Daniel, 17/12/2026).** O vídeo termina no gancho de suspense (ex.: "PARTE 2?"). Créditos e licenças vão só na descrição do post.
+- **Efeitos, música e ambiente nunca por cima da narração (Daniel, 17/12/2026).** Durante a fala, os efeitos levam ducking de pelo menos 20 dB (ataque de 60 ms), a música e o ambiente também abaixam, e antes de entregar confira fala por fala que a voz fica pelo menos 15 dB acima do resto (`build_audio.py` imprime essa margem).
 - Sem marca: não usar o nome "Minecraft" na tela, nem logo, texturas, mobs, sons ou fontes oficiais. No título, só como descrição ("estilo voxel / bloco por bloco"), e conferir a política da plataforma antes de publicar.
 - Narração e trilha só com ferramentas locais gratuitas. Nada de ElevenLabs ou geração paga.
 - Publicação só depois da aprovação do Daniel (skills `jarvis-content-compliance` e `jarvis-copyright-auditor`).

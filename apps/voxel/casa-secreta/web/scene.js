@@ -3,6 +3,8 @@ import * as THREE from 'three';
 import * as TX from './textures.js';
 import { TL, blocks, trees, torches, props, flowers, HATCH, playerPath, strangerPath, samplePath, sceneTime, cutaway, inCut, heightAt, RX, RZ } from './world.js';
 
+// Sem tela de créditos nos vídeos (regra do canal). O render termina em TL.credits.
+const SHOW_CREDITS = false;
 const OW = 1080, OH = 1920, SC = Number(new URLSearchParams(location.search).get('scale') || 0.75);
 const W = Math.round(OW * SC), H = Math.round(OH * SC);
 const { clamp, lerp, smooth, easeIO } = TX;
@@ -430,13 +432,14 @@ function overlay(t, shot) {
   }
   captions(t);
   // parte 2?
-  if (t >= TL.part2 && t < TL.credits + .3) {
-    const u = clamp((t - TL.part2) / .25, 0, 1), a = 1 - smooth(TL.credits, TL.credits + .3, t);
+  // Regra do Daniel (17/12/2026): sem tela de créditos; o vídeo termina no "PARTE 2?".
+  if (t >= TL.part2 && (SHOW_CREDITS ? t < TL.credits + .3 : true)) {
+    const u = clamp((t - TL.part2) / .25, 0, 1), a = SHOW_CREDITS ? 1 - smooth(TL.credits, TL.credits + .3, t) : 1;
     ctx.globalAlpha = a; ctx.save(); ctx.translate(OW / 2, 900); ctx.scale(easeOutBack(u) , easeOutBack(u));
     strokeText('PARTE 2?', Math.sin(t * 50) * 5, 0, 170, '#ff4040', 24); ctx.restore(); ctx.globalAlpha = 1;
   }
-  // créditos
-  if (t >= TL.credits) {
+  // créditos (desligado: créditos e licenças vão na descrição do post)
+  if (SHOW_CREDITS && t >= TL.credits) {
     const a = smooth(TL.credits, TL.credits + .4, t);
     ctx.fillStyle = `rgba(6,8,14,${.82 * a})`; ctx.fillRect(0, 0, OW, OH);
     ctx.globalAlpha = a;

@@ -42,3 +42,8 @@ Registre progresso em `docs/PROGRESS.md` para retomar em novas sessões.
 
 ## Vídeos com qualidade
 Antes de criar um vídeo, leia `docs/ANIMATION_TOOLKIT.md` e as skills `motionmaxxing`, `motion-design` e `hyperframes`. O modelo de referência é `apps/studio/src/films/buraco-negro/` (shader próprio, legendas no ritmo da fala, trilha gerada por `films/buraco-negro/build_audio.py`). Renderize com concorrência 1 e olhe os quadros antes de entregar.
+
+Regras do Daniel para **todos** os vídeos e canais:
+- TikTok e Shorts: no mínimo 1:10, em 9:16. Estrutura: gancho no início, conteúdo cativante no meio, final com suspense.
+- **Sem tela de créditos nem cartão final.** O vídeo termina no gancho de suspense; créditos e licenças vão na descrição.
+- **Efeitos, música e ambiente nunca por cima da narração.** Ducking forte (efeitos -20 dB ou mais durante a fala) e confira a margem da voz (15 dB ou mais) fala por fala antes de entregar.
