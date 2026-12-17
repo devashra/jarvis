@@ -1,0 +1,87 @@
+{
+ "lang": "pt",
+ "words": [
+  {
+   "text": "Pule",
+   "start": 0.196,
+   "end": 0.27
+  },
+  {
+   "text": "num",
+   "start": 0.313,
+   "end": 0.39
+  },
+  {
+   "text": "túnel",
+   "start": 0.39,
+   "end": 0.67
+  },
+  {
+   "text": "que",
+   "start": 0.638,
+   "end": 0.79
+  },
+  {
+   "text": "atravessa",
+   "start": 0.754,
+   "end": 1.23
+  },
+  {
+   "text": "a",
+   "start": 1.218,
+   "end": 1.33
+  },
+  {
+   "text": "Terra,",
+   "start": 1.381,
+   "end": 1.59
+  },
+  {
+   "text": "e",
+   "start": 1.59,
+   "end": 1.91
+  },
+  {
+   "text": "você",
+   "start": 1.868,
+   "end": 2.09
+  },
+  {
+   "text": "sai",
+   "start": 2.1,
+   "end": 2.37
+  },
+  {
+   "text": "do",
+   "start": 2.37,
+   "end": 2.53
+  },
+  {
+   "text": "outro",
+   "start": 2.542,
+   "end": 2.71
+  },
+  {
+   "text": "lado",
+   "start": 2.681,
+   "end": 2.97
+  },
+  {
+   "text": "em",
+   "start": 3.029,
+   "end": 3.17
+  },
+  {
+   "text": "38",
+   "start": 3.17,
+   "end": 3.57
+  },
+  {
+   "text": "minutos.",
+   "start": 3.517,
+   "end": 4.169
+  }
+ ],
+ "fallStart": 1.1333333333333333,
+ "fallEnd": 4.4
+}

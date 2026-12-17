@@ -1,0 +1,92 @@
+{
+ "lang": "en",
+ "words": [
+  {
+   "text": "Jump",
+   "start": 0.196,
+   "end": 0.33
+  },
+  {
+   "text": "into",
+   "start": 0.33,
+   "end": 0.59
+  },
+  {
+   "text": "a",
+   "start": 0.59,
+   "end": 0.77
+  },
+  {
+   "text": "tunnel",
+   "start": 0.8,
+   "end": 1.03
+  },
+  {
+   "text": "through",
+   "start": 1.03,
+   "end": 1.27
+  },
+  {
+   "text": "the",
+   "start": 1.27,
+   "end": 1.41
+  },
+  {
+   "text": "Earth,",
+   "start": 1.357,
+   "end": 1.71
+  },
+  {
+   "text": "and",
+   "start": 2.01,
+   "end": 2.25
+  },
+  {
+   "text": "you'd",
+   "start": 2.25,
+   "end": 2.41
+  },
+  {
+   "text": "pop",
+   "start": 2.449,
+   "end": 2.59
+  },
+  {
+   "text": "out",
+   "start": 2.59,
+   "end": 2.79
+  },
+  {
+   "text": "the",
+   "start": 2.79,
+   "end": 2.93
+  },
+  {
+   "text": "other",
+   "start": 2.936,
+   "end": 3.07
+  },
+  {
+   "text": "side",
+   "start": 3.122,
+   "end": 3.47
+  },
+  {
+   "text": "in",
+   "start": 3.47,
+   "end": 3.67
+  },
+  {
+   "text": "38",
+   "start": 3.679,
+   "end": 4.169
+  },
+  {
+   "text": "minutes.",
+   "start": 4.144,
+   "end": 4.55
+  }
+ ],
+ "fallStart": 1.1333333333333333,
+ "fallEnd": 4.4
+}

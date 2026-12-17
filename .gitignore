@@ -79,3 +79,6 @@ reports/
 .claude/skills/reverse-any-video/
 .claude/skills/style-sampling/
 apps/studio/films/*/.work/
+apps/studio/public/tt/frames/
+apps/studio/public/tt/dial/
+apps/studio/public/tt/*.wav
