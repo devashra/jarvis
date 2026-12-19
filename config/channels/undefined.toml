@@ -1,0 +1,35 @@
+# Perfil do canal Undefined (fileundefined). Fonte de verdade das quantidades: Prompt GOD v2.0, seção 03.
+id = "undefined"
+nome = "Canal Undefined"
+handle = "fileundefined"
+nicho = "podcasts de mistério, espiritualidade, ocultismo e relatos (ex.: Daniel Mastral)"
+idioma = "pt-BR"
+plataformas = ["tiktok", "youtube"]
+ativo = true
+teste = false
+fluxo = "bruto"                       # bruto: edita material colocado pelo Daniel na pasta Brutos
+pasta_pc = "Canal Undefined"
+brutos = "Brutos"
+finalizados = "Finalizados"
+ordem_brutos = "mais_antigo"          # mais_antigo | mais_novo | perguntar
+fonte_unica = true                    # um único bruto alimenta as 4 entregas da rodada
+
+[entregas]
+curtos = 3
+longo = 1
+longo_sob_pedido = false
+curto_min_s = 70
+formato_curto = "9:16"
+longo_s = 480                         # 08:00 exatos, tolerância de 1 quadro na trilha de vídeo
+formato_longo = "16:9"
+
+[hunter]
+habilitado = true
+duracao_min_s = 480
+consultas = ["Daniel Mastral podcast", "ex satanista relato podcast", "illuminati podcast corte", "mundo espiritual podcast", "anjos caídos podcast"]
+palavras_canal = ["mastral", "satan", "illuminati", "ocult", "espiritual", "anjo", "lucifer", "diabo", "seita", "demon", "mistério", "misterio", "profecia", "maçonaria", "bruxaria", "podcast"]
+
+[regras]
+longo = "só a máscara do vídeo de 57 mil views, com legenda; sem inserções de imagens ou vídeos"
+curtos = "inserções em movimento coerentes com a fala; 3 a 5 s de contexto narrado próprio"
+editorial = "tratar falas do convidado como relato/conjectura; nunca usar a morte do convidado como isca"

@@ -1,0 +1,28 @@
+id = "roblox"
+nome = "Canal Roblox"
+marca = "Histórias do Noob"
+nicho = "histórias curtas com personagens próprios em blocos"
+idioma = "pt-BR"
+plataformas = ["tiktok", "youtube"]
+ativo = true
+teste = false
+fluxo = "original_3d"                 # vídeo original, sem bruto e sem Hunter
+motor = "threejs-hyperframes"         # fluxo 3D existente (Three.js + HyperFrames); Blender é opcional
+pasta_pc = "Canal Roblox"
+brutos = "Brutos"
+finalizados = "Finalizados"
+
+[entregas]
+curtos = 3
+longo = 0
+longo_sob_pedido = true
+curto_min_s = 70
+formato_curto = "9:16"
+longo_s = 480
+formato_longo = "16:9"
+
+[hunter]
+habilitado = false
+
+[regras]
+marca = "nenhum asset, logo, fonte ou som oficial do Roblox; elenco próprio Noob, Bella e Kevin"

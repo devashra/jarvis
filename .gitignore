@@ -82,3 +82,9 @@ apps/studio/films/*/.work/
 apps/studio/public/tt/frames/
 apps/studio/public/tt/dial/
 apps/studio/public/tt/*.wav
+
+# Dados de execução do JARVIS (estado, logs, cache). Documentos e prompts versionados continuam no Git.
+_JARVIS/state/
+_JARVIS/logs/
+_JARVIS/tasks/
+_JARVIS/cache/

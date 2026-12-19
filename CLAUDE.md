@@ -23,6 +23,13 @@ animações científicas, redes sociais e coordenação de várias IAs. Idioma d
 - `.claude/skills/` — Skills oficiais + 37 Skills `jarvis-*` (geradas por `scripts/build_skills.py`).
 - `docs/` — inventário, segurança, custos, nuvem, testes, guia de instalação.
 
+## Viana Enterprise (Prompt GOD v2.0) — índice operacional
+- Índice: `_JARVIS/README.md` (carregue só o módulo do pedido). Retomada: `_JARVIS/PROJECT_STATE.md`.
+- Comandos do Daniel (Roteiro, Hunter, Status, Produzir todos…): `uv run python -m jarvis.cli ops <comando>`.
+- Quantidades por canal: `config/channels/*.toml` (Undefined 3+1, GTA 3, Roblox 3, Minecraft 1 = 11). Não usar material de um canal no outro.
+- Hunter só recomenda (título original exato); o Daniel baixa os brutos. yt-dlp bloqueado por hook.
+- Papéis: `_JARVIS/AGENT_REGISTRY.md`; subagentes em `.claude/agents/`. Melhorias de prompt só com avaliador independente.
+
 ## Comandos
 ```bash
 bash scripts/install.sh                 # instala/repara tudo (idempotente)

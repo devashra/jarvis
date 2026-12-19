@@ -1,0 +1,27 @@
+id = "minecraft"
+nome = "Canal Minecraft"
+nicho = "construções e histórias em estética voxel (Casa Secreta, em partes)"
+idioma = "pt-BR"
+plataformas = ["tiktok", "youtube"]
+ativo = true
+teste = false
+fluxo = "original_3d"
+motor = "threejs-hyperframes"
+pasta_pc = "Canal Minecraft"
+brutos = "Brutos"
+finalizados = "Finalizados"
+
+[entregas]
+curtos = 1
+longo = 0
+longo_sob_pedido = false
+curto_min_s = 70
+formato_curto = "9:16"
+longo_s = 480
+formato_longo = "16:9"
+
+[hunter]
+habilitado = false
+
+[regras]
+marca = "não usar nome, logo, texturas, mobs, sons ou fontes oficiais; texturas 16x16 desenhadas por código"
