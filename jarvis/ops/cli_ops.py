@@ -14,6 +14,7 @@ Exemplos:
 from __future__ import annotations
 
 import json
+from collections.abc import Callable
 from pathlib import Path
 
 from jarvis.ops import channels as C
@@ -74,7 +75,7 @@ def h_hunter(store: TaskStore, res: K.Resolved, args: list[str], **_) -> str:
 
 def h_proximo_hunter(store: TaskStore, res: K.Resolved, **_) -> str:
     alvo = [res.canal] if res.canal else [k for k, c in C.active().items() if c.hunter_on]
-    rs = {k: H.next_pick(store, k) for k in alvo}
+    rs: dict[str, dict | Exception | None] = {k: H.next_pick(store, k) for k in alvo}
     return H.format_short(rs)
 
 
@@ -86,10 +87,10 @@ def h_roteiro(store: TaskStore, res: K.Resolved, args: list[str], **_) -> dict:
     if not root:
         return {"erro": "defina JARVIS_VIDEOS_ROOT ou passe --raiz com a pasta 'Videos Claude'"}
     longo = _flag(args, "--longo-gta") or "longo" in res.resto
-    esc = {}
-    while (e := _opt(args, "--escolha")) is not None:
-        k, _, v = e.partition("=")
-        esc[k] = v
+    esc: dict[str, str] = {}
+    while (item := _opt(args, "--escolha")) is not None:
+        nome, _sep, arq = item.partition("=")
+        esc[nome] = arq
     chs = C.active()
     if res.canal:
         chs = {res.canal: chs[res.canal]}
@@ -168,7 +169,7 @@ def h_consultar_openai(args: list[str], res: K.Resolved, raw: str = "", **_) -> 
     return r.__dict__
 
 
-HANDLERS = {
+HANDLERS: dict[str, Callable[..., object]] = {
     "status": h_status, "agentes": h_agentes, "hunter": h_hunter, "proximo_hunter": h_proximo_hunter,
     "roteiro": h_roteiro, "validar": h_validar, "pausar": h_pausar, "continuar": h_continuar,
     "recuperar": h_recuperar, "memoria": h_memoria, "evolucao": h_evolucao, "reverter": h_reverter,
@@ -203,8 +204,8 @@ def main(argv: list[str]) -> object:
     if sub == "avaliar-prompt":
         from jarvis.ops import prompts
 
-        cid, ev, tipo, metric, before, after, *src = rest
-        return prompts.evaluate(cid, ev, tipo, {metric: float(before)}, {metric: float(after)}, src, metric)
+        cid, avaliador, tipo, metric, before, after, *src = rest
+        return prompts.evaluate(cid, avaliador, tipo, {metric: float(before)}, {metric: float(after)}, src, metric)
     if sub == "decidir-prompt":
         from jarvis.ops import prompts
 

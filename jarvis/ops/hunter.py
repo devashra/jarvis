@@ -138,7 +138,9 @@ def score(cands: list[Candidate], ch: Channel, processed: set[str] | None = None
     now = time.time() if now is None else now
     w = dict(weights or ch.hunter.get("pesos") or DEFAULT_WEIGHTS)
     processed = processed or set()
-    kept, discarded, seen = [], [], set()
+    kept: list[Candidate] = []
+    discarded: list[dict] = []
+    seen: set[str] = set()
     for c in cands:
         motivo = _discard(c, ch, processed, seen)
         seen.add(c.id)

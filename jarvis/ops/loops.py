@@ -46,7 +46,8 @@ class LoopResult:
 def run(spec: LoopSpec, step: Callable[[int, list[Attempt]], Attempt], store: TaskStore | None = None,
         clock: Callable[[], float] = time.monotonic) -> LoopResult:
     """step(i, historico) executa uma tentativa com uma hipótese NOVA e devolve a medição."""
-    t0, gasto, hist = clock(), 0.0, []
+    t0, gasto = clock(), 0.0
+    hist: list[Attempt] = []
     best: float | None = None
     status, motivo = "LIMITE_TENTATIVAS", f"{spec.limite_tentativas} tentativas sem aprovação"
     for i in range(spec.limite_tentativas):

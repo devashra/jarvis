@@ -46,7 +46,7 @@ def probe(path: Path | None = None) -> dict:
             if len(parts) == 3:
                 gpus.append({"nome": parts[0], "vram_gb": round(float(parts[1]) / 1024, 1), "driver": parts[2]})
     du = shutil.disk_usage(path or Path.cwd())
-    tools = {}
+    tools: dict[str, str | None] = {}
     for t in TOOLS:
         b = shutil.which(t)
         if not b:

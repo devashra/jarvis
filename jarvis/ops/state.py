@@ -6,6 +6,7 @@ Sobrevive a fechamento do app, reinício do Windows e limite de uso: tudo fica n
 
 from __future__ import annotations
 
+import builtins
 import json
 import sqlite3
 import time
@@ -153,7 +154,7 @@ class TaskStore:
         return self._row(r) if r else None
 
     def list(self, state: str | None = None, channel: str | None = None) -> list[Task]:
-        q, a = "SELECT * FROM tasks WHERE 1=1", []
+        q, a = "SELECT * FROM tasks WHERE 1=1", builtins.list[str]()
         if state:
             q, a = q + " AND state=?", [*a, state]
         if channel:
@@ -172,7 +173,7 @@ class TaskStore:
             sets.append(f"{k}=?")
             args.append(json.dumps(v, ensure_ascii=False) if k in _JSON_COLS else v)
         with self._c() as c:
-            c.execute(f"UPDATE tasks SET {', '.join(sets)} WHERE id=?", [*args, tid])  # noqa: S608 - colunas fixas
+            c.execute(f"UPDATE tasks SET {', '.join(sets)} WHERE id=?", [*args, tid])  # noqa: S608  # nosec B608 - colunas fixas
             c.execute("INSERT INTO events VALUES(?,?,?,?,?)", (tid, time.time(), t.state, to, note))
         self.log("task.transition", task=tid, frm=t.state, to=to, note=note)
         return self.get(tid)
@@ -193,13 +194,13 @@ class TaskStore:
         self.log("task.attempt", task=tid, n=t.attempts + 1, hypothesis=hypothesis)
         return self.get(tid)
 
-    def events(self, tid: str) -> list[dict]:
+    def events(self, tid: str) -> builtins.list[dict]:
         with self._c() as c:
             return [dict(r) for r in c.execute("SELECT * FROM events WHERE task_id=? ORDER BY ts", (tid,))]
 
-    def recover(self) -> list[str]:
+    def recover(self) -> builtins.list[str]:
         """Após uma interrupção: tarefas que estavam RUNNING/VALIDATING voltam para PENDING."""
-        out = []
+        out: builtins.list[str] = []
         for t in self.list("RUNNING") + self.list("VALIDATING"):
             with self._c() as c:
                 c.execute("UPDATE tasks SET state='PENDING', updated=? WHERE id=?", (time.time(), t.id))

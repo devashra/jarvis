@@ -3,12 +3,13 @@
 from __future__ import annotations
 
 from collections.abc import Callable
+from typing import Any
 
 from jarvis.ops import hunter as H
 from jarvis.ops.channels import Channel
 from jarvis.ops.state import TaskStore
 
-SourceFactory = Callable[[TaskStore], object]
+SourceFactory = Callable[[TaskStore], Any]
 
 
 def _default_source(store: TaskStore):
@@ -24,13 +25,13 @@ def run(channels: dict[str, Channel], store: TaskStore, only: str | None = None,
     results: dict[str, dict | Exception | None] = {}
     for cid, ch in alvo.items():
         try:
-            src = (source_factory or _default_source)(store)
+            src: Any = (source_factory or _default_source)(store)
             processed = set(store.kv_items("hunter_processed_ids").keys())
             rejected = set()
             prev = store.kv_get("hunter_selection", cid)
             if prev:
                 rejected = set(prev.get("rejeitados", []))
-            cands = src.search(list(ch.hunter.get("consultas", [])), limit=limit)  # type: ignore[attr-defined]
+            cands = src.search(list(ch.hunter.get("consultas", [])), limit=limit)
             scored, discarded = H.score(cands, ch, processed | rejected)
             win, res = H.pick(scored)
             results[cid] = H.save_selection(store, cid, win, res, discarded)
