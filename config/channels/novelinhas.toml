@@ -1,0 +1,25 @@
+# Preservado, fora do perfil ativo de produção do Prompt GOD v2.0 (4 canais). Reative com ativo = true.
+id = "novelinhas"
+nome = "Novelinhas"
+nicho = "novelinhas em partes (traição, herança, humilhação em família)"
+idioma = "pt-BR"
+plataformas = ["tiktok", "youtube"]
+ativo = false
+teste = false
+fluxo = "original_3d"
+motor = "threejs-hyperframes"
+pasta_pc = "Novelinhas"
+brutos = "Brutos"
+finalizados = "Finalizados"
+
+[entregas]
+curtos = 3
+longo = 0
+longo_sob_pedido = true
+curto_min_s = 70
+formato_curto = "9:16"
+longo_s = 480
+formato_longo = "16:9"
+
+[hunter]
+habilitado = false

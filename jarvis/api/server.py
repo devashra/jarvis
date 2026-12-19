@@ -13,6 +13,7 @@ from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
 from jarvis.agents.graph import AGENTS, build_graph
+from jarvis.api.ops_routes import router as ops_router
 from jarvis.llm import providers as P
 from jarvis.llm.router import ModelRouter
 from jarvis.memory.store import MemoryStore
@@ -30,6 +31,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="J.A.R.V.I.S. API", version="0.1.0", lifespan=lifespan)
+app.include_router(ops_router)
 app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:3000"], allow_methods=["*"], allow_headers=["*"])
 
 

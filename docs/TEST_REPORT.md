@@ -66,3 +66,9 @@ bash scripts/security_scan.sh
 - pytest 16 aprovados (novo: transcrição de MP4); Vitest 3; Playwright 4 (com PW_CHROMIUM); tsc do studio ok.
 - security_scan.sh: APROVADO (Ruff, mypy, Gitleaks, Semgrep 0, Trivy 0 no código do JARVIS, pnpm audit 0).
 - Testes reais: Blender Cycles 2,6 s; EffectCraft render-frame 13 ms; HyperFrames MP4 1080x1920 10 s; WhisperX 75 palavras alinhadas; skills find/add ok; filme "Buraco negro" 31,8 s, -14,2 LUFS, quadros revisados.
+
+## 19/12/2026 — camada operacional (Prompt GOD v2.0)
+`uv run pytest tests --ignore=tests/test_media.py --ignore=tests/test_reframe.py` → **58 passaram, 1 pulado** (50 testes novos em `tests/ops/`).
+`tests/test_media.py` e `tests/test_reframe.py` não rodaram (grupo `video` não instalado nesta sessão; arquivos não alterados).
+`ruff check` limpo em `jarvis/ops`, `jarvis/api`, `tests/ops`, `.claude/hooks`.
+Detalhes e validação de entregas reais: `_JARVIS/PROJECT_STATE.md`.

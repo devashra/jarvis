@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viana Enterprise · JARVIS</title>
+<style>
+  :root { color-scheme: dark; --bg:#0b0f17; --card:#121826; --line:#1f2a3d; --txt:#e6edf7; --mut:#8a98b0; --acc:#4cc9f0; --warn:#ffd23f; --bad:#e63946; --ok:#43d17a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.45 system-ui, -apple-system, Segoe UI, sans-serif; background:var(--bg); color:var(--txt); }
+  header { padding:16px 20px; border-bottom:1px solid var(--line); display:flex; gap:12px; align-items:baseline; flex-wrap:wrap; }
+  header h1 { margin:0; font-size:18px; } header span { color:var(--mut); }
+  main { padding:16px 20px; display:grid; gap:16px; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); }
+  section { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px; min-width:0; }
+  h2 { margin:0 0 10px; font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--mut); }
+  table { width:100%; border-collapse:collapse; } td, th { padding:6px 4px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+  th { color:var(--mut); font-weight:500; }
+  .pill { display:inline-block; padding:1px 8px; border-radius:99px; font-size:12px; border:1px solid var(--line); }
+  .COMPLETED { color:var(--ok); } .FAILED, .BLOCKED { color:var(--bad); } .WAITING_INPUT, .WAITING_APPROVAL, .PAUSED { color:var(--warn); }
+  button { background:transparent; color:var(--acc); border:1px solid var(--line); border-radius:6px; padding:2px 8px; cursor:pointer; }
+  .mut { color:var(--mut); } .wide { grid-column:1 / -1; }
+  pre { white-space:pre-wrap; margin:0; font-size:12px; color:var(--mut); max-height:260px; overflow:auto; }
+</style>
+</head>
+<body>
+<header><h1>JARVIS · Viana Enterprise</h1><span id="sub">carregando…</span></header>
+<main>
+  <section><h2>Canais e rodada</h2><table id="canais"></table></section>
+  <section><h2>Tarefas por estado</h2><table id="estados"></table></section>
+  <section><h2>Integrações e métricas</h2><table id="integ"></table></section>
+  <section class="wide"><h2>Fila de tarefas</h2><table id="tarefas"></table></section>
+  <section><h2>Evolução dos prompts</h2><table id="prompts"></table></section>
+  <section><h2>Papéis (43)</h2><table id="papeis"></table></section>
+  <section class="wide"><h2>Logs recentes</h2><pre id="logs"></pre></section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const get = (u) => fetch(u).then((r) => r.json());
+async function act(id, a) {
+  const r = await fetch(`/ops/tasks/${id}/${a}`, { method: "POST" });
+  if (!r.ok) console.log((await r.json()).detail);
+  load();
+}
+async function load() {
+  const [st, ts, ag, pr, lg] = await Promise.all([get("/ops/status"), get("/ops/tasks"), get("/ops/agents"), get("/ops/prompts"), get("/ops/logs?limit=60")]);
+  $("sub").textContent = `lote esperado: ${st.lote_esperado} vídeos · atualizado ${new Date().toLocaleTimeString("pt-BR")}`;
+  $("canais").innerHTML = "<tr><th>Canal</th><th>Fluxo</th><th>Por rodada</th></tr>" + Object.entries(st.canais).map(([k, c]) => `<tr><td>${esc(c.nome)}</td><td>${esc(c.fluxo)}</td><td>${c.por_rodada}</td></tr>`).join("");
+  const est = Object.entries(st.tarefas);
+  $("estados").innerHTML = est.length ? est.map(([k, v]) => `<tr><td class="${k}">${k}</td><td>${v}</td></tr>`).join("") : '<tr><td class="mut">nenhuma tarefa ainda</td></tr>';
+  $("integ").innerHTML = Object.entries(st.integracoes).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join("") + `<tr><td>audiência</td><td class="mut">${esc(st.metricas_de_audiencia)}</td></tr>`;
+  $("tarefas").innerHTML = "<tr><th>Canal</th><th>Objetivo</th><th>Estado</th><th>Próxima ação</th><th></th></tr>" + ts.slice(-80).reverse().map((t) => `<tr><td>${esc(t.channel)}</td><td>${esc(t.objective)}</td><td class="${t.state}">${t.state}</td><td class="mut">${esc(t.next_action)}</td><td>${["COMPLETED", "CANCELLED"].includes(t.state) ? "" : `<button onclick="act('${t.id}','pausar')">pausar</button> <button onclick="act('${t.id}','continuar')">continuar</button> <button onclick="act('${t.id}','cancelar')">cancelar</button>`}</td></tr>`).join("");
+  $("prompts").innerHTML = pr.length ? pr.map((p) => `<tr><td>${esc(p.agente)}</td><td>${esc(p.classe)}</td><td>${esc(p.decisao ?? "")}</td><td class="mut">${esc(p.data ?? "")}</td></tr>`).join("") : '<tr><td class="mut">nenhuma candidata ainda</td></tr>';
+  $("papeis").innerHTML = ag.map((r) => `<tr><td>${r.n}</td><td>${esc(r.nome)}</td><td><span class="pill">${esc(r.tipo)}</span></td></tr>`).join("");
+  $("logs").textContent = lg.map((l) => `${new Date(l.ts * 1000).toLocaleString("pt-BR")} ${l.kind} ${JSON.stringify(Object.fromEntries(Object.entries(l).filter(([k]) => !["ts", "kind"].includes(k))))}`).reverse().join("\n") || "sem logs";
+}
+load();
+setInterval(load, 15000);
+</script>
+</body>
+</html>

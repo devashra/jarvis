@@ -10,3 +10,8 @@
 3. Testar Compose/PostgreSQL+pgvector num ambiente que permita baixar imagens de contêiner.
 4. Importar a primeira exportação do TikTok Studio para `data/imports/tiktok/` e criar o painel real.
 5. Decidir quais APIs de IA habilitar e com qual orçamento.
+
+## 19/12/2026 — Prompt GOD v2.0 (camada operacional)
+- Entregue: `jarvis/ops/` (canais, estado, Hunter, recebimento, Roteiro, validação, prompts, loops, grafo, hardware, Codex,
+  comandos), 16 subagentes, hook anti-download, painel `/ops/painel`, documentação em `_JARVIS/`.
+- Retomada e pendências: `_JARVIS/PROJECT_STATE.md`.

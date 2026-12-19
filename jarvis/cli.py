@@ -12,6 +12,7 @@ Comandos:
   vertical <video> <saida.mp4>       reenquadramento inteligente 9:16
   thumbnail <video> "<título>" <saida.jpg>
   costs                              gasto do mês e orçamento
+  ops <comando>                      comandos da Viana Enterprise (status, hunter, roteiro, validar...)
 """
 
 from __future__ import annotations
@@ -27,6 +28,11 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     cmd, args = a[0], a[1:]
     out: object
+    if cmd == "ops":
+        from jarvis.ops import cli_ops
+
+        print(cli_ops.render(cli_ops.main(args)))
+        return 0
     if cmd == "run":
         from jarvis.agents.graph import build_graph
         from jarvis.llm.router import ModelRouter

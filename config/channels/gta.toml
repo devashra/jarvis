@@ -1,0 +1,32 @@
+id = "gta"
+nome = "Vídeos GTA"
+nicho = "gameplay GTA 6 / GTA V: exploração, detalhes escondidos, comparações"
+idioma = "pt-BR"
+plataformas = ["tiktok", "youtube"]
+ativo = true
+teste = false
+fluxo = "bruto"
+pasta_pc = "Vídeos GTA"
+brutos = "Brutos"
+finalizados = "Finalizados"
+ordem_brutos = "mais_antigo"
+fonte_unica = true
+
+[entregas]
+curtos = 3
+longo = 0
+longo_sob_pedido = true               # o longo continua disponível sob pedido explícito
+curto_min_s = 70
+formato_curto = "9:16"
+longo_s = 480
+formato_longo = "16:9"
+
+[hunter]
+habilitado = true
+duracao_min_s = 240
+consultas = ["GTA 6 gameplay", "GTA 6 detalhes escondidos", "GTA 6 mapa exploração", "GTA 6 gráficos realismo"]
+palavras_canal = ["gta", "vice city", "leonida", "gameplay", "mapa", "detalhes", "segredos", "carros", "gráficos", "graficos", "hidden", "secrets", "map"]
+
+[regras]
+edicao = "cortes sem pular de cena toda hora; história contínua por corte"
+audio = "música de fundo livre de direitos; narração de gameplay com voz jovem e humanizada, sempre acima da música"
