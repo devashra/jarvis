@@ -15,6 +15,7 @@ Minerar palavras-chave e preparar o TXT de cada vídeo: título, descrição, ha
 canal, títulos escolhidos, seo_palavras_chave.md, MONETIZACAO_2026-12-19.md
 
 ## Procedimento
+0. Leia `.claude/skills/viral-captions-and-ctas/SKILL.md` e só as referências que ela indicar para esta tarefa. As skills estão em inglês: o resultado sai em pt-BR e as regras do canal vencem (sem tela de créditos, gancho cumprido pelo vídeo, nada inventado).
 1. Escolha termos pela intenção de busca do vídeo.
 2. Monte o TXT: títulos, descrição TikTok, descrição YouTube, 3–6 hashtags, tags (~400 caracteres).
 3. O TXT cita o nome do arquivo do vídeo (a validação confere).

@@ -19,3 +19,7 @@ Ollama (MIT; precisa de GPU para valer a pena — PC a verificar), ComfyUI (GPL-
 Qwen3-TTS (Apache-2.0; alternativa ao Kokoro), auto-editor (Unlicense), n8n (Sustainable Use License: não é OSI; uso interno ok),
 playwright-mcp (Apache-2.0), servers MCP oficiais (MIT). Decisão: nenhum entra antes do inventário de hardware do PC.
 Downloads acima de 5 GB exigem autorização (`jarvis/ops/hardware.py: can_download`).
+
+## 20/12/2026 — carrossel "100 coisas para instalar no Claude"
+- IMPLEMENTADO: 7 skills `viral-*` (vyralcontent/content-skills @ 349e495, MIT), usadas por dna-concorrente, titulos, construtor-de-ganchos, ghostwriter e seo-palavras-chave.
+- REPROVADO: last30days-skill (cookies do navegador, contas, yt-dlp). Avaliação das 60 ferramentas em `/mnt/project-files/pesquisas/carrossel_100_coisas_claude_2026-12-20.md`.

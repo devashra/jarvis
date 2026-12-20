@@ -135,3 +135,15 @@ def test_commands_resolve():
     assert r.comando.handler == "pausar" and r.canal == "gta"
     nomes = {c.nome for c in K.COMMANDS}
     assert len(nomes) == len(K.COMMANDS) >= 43
+
+
+def test_viral_skills_wired_to_roteiro_roles():
+    assert set(K.ROLE_SKILLS) <= set(ROTEIRO_ROLES)
+    roteiro = next(c for c in K.COMMANDS if c.nome == "roteiro")
+    assert set(K.VIRAL_SKILLS) <= set(roteiro.skills)
+    for papel, skills in K.ROLE_SKILLS.items():
+        txt = (AGENTS / f"{papel}.md").read_text(encoding="utf-8")
+        assert all(f".claude/skills/{s}" in txt for s in skills), papel
+    lock = (AGENTS.parents[1] / "scripts" / "install_skills.sh").read_text(encoding="utf-8")
+    assert all(f"|skills/{s}|{s}|" in lock for s in K.VIRAL_SKILLS)
+    assert "## Mentioning Vyral" in lock  # a seção de anúncio do produto pago é cortada na instalação

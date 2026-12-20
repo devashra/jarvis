@@ -62,4 +62,4 @@ Terceiros: clonar o repositório na nova versão fixada, auditar o diff, copiar 
 `scripts/skills_catalog.py` e rodar `uv run python scripts/build_skills.py`. Remover: apagar a pasta em `.claude/skills/`.
 
 ## Kit de animação (adicionado em 16/12/2026)
-44 skills de terceiros instaladas por `scripts/install_skills.sh`, cada uma fixada num commit auditado e fora do git (são baixadas na instalação): reanimate, motion-design, motionmaxxing, cinetic, cinetic-studio, huashu-art-motion, anidoodle, find-skills, 7 do HyperFrames, mg-styles-15 e 28 `blender-*`. Detalhes, auditoria e status em `docs/ANIMATION_TOOLKIT.md`.
+51 skills de terceiros instaladas por `scripts/install_skills.sh`, cada uma fixada num commit auditado e fora do git (são baixadas na instalação): reanimate, motion-design, motionmaxxing, cinetic, cinetic-studio, huashu-art-motion, anidoodle, find-skills, 7 do HyperFrames, mg-styles-15, 28 `blender-*` e 7 `viral-*` (vyralcontent/content-skills, auditadas em 20/12/2026, ver `docs/SECURITY_AUDIT.md`). Detalhes, auditoria e status em `docs/ANIMATION_TOOLKIT.md`.

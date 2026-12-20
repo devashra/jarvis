@@ -27,10 +27,19 @@ R7 = ("dna-concorrente", "seo-palavras-chave", "titulos", "construtor-de-ganchos
 VIDEO_SKILLS = ("motionmaxxing", "motion-design", "hyperframes", "jarvis-video-producer", "jarvis-caption-designer",
                 "jarvis-smart-clipping", "jarvis-video-editor", "jarvis-video-quality-auditor",
                 "jarvis-content-compliance", "jarvis-copyright-auditor")
+# Skills de vídeo curto (vyralcontent/content-skills, auditadas em 20/12/2026) que cada papel do ROTEIRO lê.
+ROLE_SKILLS: dict[str, tuple[str, ...]] = {
+    "dna-concorrente": ("viral-short-form-ideas", "viral-tiktok-content", "viral-youtube-shorts"),
+    "titulos": ("viral-hooks", "viral-youtube-shorts"),
+    "construtor-de-ganchos": ("viral-hooks",),
+    "ghostwriter": ("viral-short-form", "viral-tiktok-content", "viral-youtube-shorts"),
+    "seo-palavras-chave": ("viral-captions-and-ctas",),
+}
+VIRAL_SKILLS = tuple(dict.fromkeys(s for ss in ROLE_SKILLS.values() for s in ss))
 
 COMMANDS: list[Command] = [
     Command("roteiro", "roteiro", R7 + ("detector-de-destaques", "especialista-3d", "quality-auditor",
-                                        "compliance-auditor"), VIDEO_SKILLS,
+                                        "compliance-auditor"), VIDEO_SKILLS + VIRAL_SKILLS,
             "lote da rodada: Undefined 3+1, GTA 3, Roblox 3, Minecraft 1"),
     Command("produzir todos", "roteiro", descricao="mesmo contrato do ROTEIRO para todos os canais ativos"),
     Command("roteiro undefined", "roteiro", descricao="rodada só do Undefined"),
@@ -56,7 +65,8 @@ COMMANDS: list[Command] = [
     Command("pesquisar tendencias", "", (), ("jarvis-trend-researcher",)),
     Command("planejar semana", "", (), ("jarvis-social-media-strategist",)),
     Command("analisar concorrentes", "", ("dna-concorrente",)),
-    Command("gerar roteiro", "", ("construtor-de-ganchos", "ghostwriter"), ("jarvis-scriptwriter",)),
+    Command("gerar roteiro", "", ("construtor-de-ganchos", "ghostwriter"),
+            ("jarvis-scriptwriter", "viral-hooks", "viral-short-form")),
     Command("editar video", "", ("detector-de-destaques",), VIDEO_SKILLS),
     Command("criar animacao", "", ("especialista-3d",),
             ("jarvis-3d-animator", "jarvis-motion-designer", "hyperframes")),
