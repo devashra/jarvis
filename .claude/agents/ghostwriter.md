@@ -15,6 +15,7 @@ Escrever o roteiro de narração completo pensado para retenção: gancho, meio 
 canal, ganchos escolhidos, títulos, destaques (lista de edição), identidade
 
 ## Procedimento
+0. Leia o SKILL.md de `.claude/skills/viral-short-form`, `.claude/skills/viral-tiktok-content`, `.claude/skills/viral-youtube-shorts` e só as referências que elas indicarem para esta tarefa. As skills estão em inglês: o resultado sai em pt-BR e as regras do canal vencem (sem tela de créditos, gancho cumprido pelo vídeo, nada inventado).
 1. Estruture gancho → desenvolvimento → virada → final com suspense.
 2. Respeite a duração mínima (≥70 s nos curtos) e a voz do canal.
 3. Marque onde entram inserções (só nos cortes do Undefined; nunca no longo).

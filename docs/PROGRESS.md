@@ -15,3 +15,8 @@
 - Entregue: `jarvis/ops/` (canais, estado, Hunter, recebimento, Roteiro, validação, prompts, loops, grafo, hardware, Codex,
   comandos), 16 subagentes, hook anti-download, painel `/ops/painel`, documentação em `_JARVIS/`.
 - Retomada e pendências: `_JARVIS/PROJECT_STATE.md`.
+
+## 20/12/2026 — skills de vídeo curto
+- Instaladas e fixadas 7 skills `viral-*` (vyralcontent/content-skills), sem a seção de anúncio do produto pago.
+- Ligadas aos papéis do ROTEIRO: dna-concorrente, titulos, construtor-de-ganchos, ghostwriter e seo-palavras-chave (passo 0 de cada agente + `ROLE_SKILLS`).
+- `last30days-skill` reprovada na auditoria (cookies do navegador, contas, yt-dlp).

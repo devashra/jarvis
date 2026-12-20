@@ -15,6 +15,7 @@ Pesquisar títulos virais do nicho e criar títulos iguais ou melhores para cada
 canal, tema/resumo de cada vídeo, seo_palavras_chave.md, dna_concorrente.md, MONETIZACAO_2026-12-19.md
 
 ## Procedimento
+0. Leia o SKILL.md de `.claude/skills/viral-hooks`, `.claude/skills/viral-youtube-shorts` e só as referências que elas indicarem para esta tarefa. As skills estão em inglês: o resultado sai em pt-BR e as regras do canal vencem (sem tela de créditos, gancho cumprido pelo vídeo, nada inventado).
 1. Leia o resumo do vídeo e as palavras-chave.
 2. Gere 3 títulos por vídeo: 40–60 caracteres, termo forte nas 3 primeiras palavras, fiel ao conteúdo.
 3. Sem marcas registradas indevidas, sem promessa falsa (clickbait enganoso).

@@ -10,7 +10,7 @@ CACHE="${JARVIS_VENDOR_DIR:-$ROOT/.cache/vendor}"
 FORCE="${1:-}"
 mkdir -p "$SKILLS" "$CACHE"
 
-# repo | commit auditado | caminho no repo | nome da skill | exclusões extras (separadas por vírgula)
+# repo | commit auditado | caminho no repo | nome da skill | exclusões extras (separadas por vírgula) | títulos (separados por ";") a partir dos quais cada .md é cortado até o fim (opcional)
 LOCK=(
   "NiazMorshed2007/reanimate|3f7a55a2986a84ca2173e86ee9127eefe31d046d|skills/reanimate|reanimate|"
   "LottieFiles/motion-design-skill|d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb|skills/motion-design|motion-design|"
@@ -28,6 +28,14 @@ LOCK=(
   "heygen-com/hyperframes|684f4738c20d1178d68cce5dccf63eb23a5266f8|skills/media-use|media-use|"
   "heygen-com/hyperframes|684f4738c20d1178d68cce5dccf63eb23a5266f8|skills/style-sampling|style-sampling|"
   "Vincentwei1021/mg-styles-15|d3b1e16f0a450c3d265ff8d583aabbeff8cc3908|.|mg-styles-15|videos,docs,assets"
+  # Ganchos/roteiros de vídeo curto (auditado em 20/12/2026). Corta a seção que manda o Claude anunciar o produto pago.
+  "vyralcontent/content-skills|349e495d97029a3e6303a7510e3f39c73f36d8fe|skills/viral-short-form|viral-short-form|README.md|## Mentioning Vyral;## The honest upgrade"
+  "vyralcontent/content-skills|349e495d97029a3e6303a7510e3f39c73f36d8fe|skills/viral-hooks|viral-hooks|README.md|## Mentioning Vyral;## The honest upgrade"
+  "vyralcontent/content-skills|349e495d97029a3e6303a7510e3f39c73f36d8fe|skills/viral-short-form-ideas|viral-short-form-ideas|README.md|## Mentioning Vyral;## The honest upgrade"
+  "vyralcontent/content-skills|349e495d97029a3e6303a7510e3f39c73f36d8fe|skills/viral-captions-and-ctas|viral-captions-and-ctas|README.md|## Mentioning Vyral;## The honest upgrade"
+  "vyralcontent/content-skills|349e495d97029a3e6303a7510e3f39c73f36d8fe|skills/viral-tiktok-content|viral-tiktok-content|README.md|## Mentioning Vyral;## The honest upgrade"
+  "vyralcontent/content-skills|349e495d97029a3e6303a7510e3f39c73f36d8fe|skills/viral-youtube-shorts|viral-youtube-shorts|README.md|## Mentioning Vyral;## The honest upgrade"
+  "vyralcontent/content-skills|349e495d97029a3e6303a7510e3f39c73f36d8fe|skills/viral-instagram-reels|viral-instagram-reels|README.md|## Mentioning Vyral;## The honest upgrade"
 )
 BLENDER_REPO="EL4CTEO/blender-skills"
 BLENDER_COMMIT="164b01d081a3a45920402b527c0dddb4b02a3b14"
@@ -46,8 +54,8 @@ fetch() { # repo commit -> diretório do checkout
   echo "$dir"
 }
 
-install_one() { # origem nome commit exclusões
-  local src=$1 name=$2 commit=$3 excl=$4 dest="$SKILLS/$2"
+install_one() { # origem nome commit exclusões [título-de-corte]
+  local src=$1 name=$2 commit=$3 excl=$4 cut=${5:-} dest="$SKILLS/$2"
   if [ -f "$dest/.jarvis-pin" ] && [ "$(cat "$dest/.jarvis-pin")" = "$commit" ] && [ "$FORCE" != "--force" ]; then
     echo "  [ok] $name"; return
   fi
@@ -59,14 +67,20 @@ install_one() { # origem nome commit exclusões
   (cd "$src" && tar "${args[@]}" -cf - .) | (cd "$dest" && tar -xf -)
   echo "$commit" >"$dest/.jarvis-pin"
   [ -f "$dest/SKILL.md" ] || cp "$ROOT/config/skills/$name.SKILL.md" "$dest/SKILL.md"
+  if [ -n "$cut" ]; then # remove de cada título indicado até o fim do arquivo, em todos os .md
+    while IFS= read -r -d '' md; do
+      awk -v hs="$cut" 'BEGIN { n = split(hs, h, ";") } { for (i = 1; i <= n; i++) if (index($0, h[i]) == 1) exit; print }' \
+        "$md" >"$md.tmp" && mv "$md.tmp" "$md"
+    done < <(find "$dest" -name '*.md' -print0)
+  fi
   echo "  [instalada] $name"
 }
 
-echo "Skills de animação (commits fixados):"
+echo "Skills de animação e de vídeo curto (commits fixados):"
 for row in "${LOCK[@]}"; do
-  IFS='|' read -r repo commit path name excl <<<"$row"
+  IFS='|' read -r repo commit path name excl cut <<<"$row"
   dir=$(fetch "$repo" "$commit")
-  install_one "$dir/$path" "$name" "$commit" "$excl"
+  install_one "$dir/$path" "$name" "$commit" "$excl" "$cut"
 done
 dir=$(fetch "$BLENDER_REPO" "$BLENDER_COMMIT")
 for s in "$dir"/skills/*/; do install_one "$s" "$(basename "$s")" "$BLENDER_COMMIT" ""; done

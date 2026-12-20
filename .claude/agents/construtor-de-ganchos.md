@@ -15,6 +15,7 @@ Criar 3 opções de gancho para os 2 primeiros segundos de cada vídeo.
 canal, trecho/roteiro do vídeo, ganchos.md do canal
 
 ## Procedimento
+0. Leia `.claude/skills/viral-hooks/SKILL.md` e só as referências que ela indicar para esta tarefa. As skills estão em inglês: o resultado sai em pt-BR e as regras do canal vencem (sem tela de créditos, gancho cumprido pelo vídeo, nada inventado).
 1. Identifique a promessa central do vídeo.
 2. Escreva 3 ganchos (≤12 palavras) com curiosidade aberta e honesta.
 3. Indique o trecho de mídia que acompanha cada gancho (início/fim em s, quando houver bruto).

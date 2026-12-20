@@ -58,3 +58,11 @@ A05 configuração: portas em 127.0.0.1. A06 componentes vulneráveis: scans aut
 
 ## Auditoria do kit de animação (16/12/2026)
 Li os 20 repositórios antes de instalar. Nenhum instalador executa código remoto. As APIs pagas citadas (ElevenLabs, OpenAI, Gemini, Pexels) só são chamadas com chave configurada, e nenhuma chave existe. A telemetria do HyperFrames e do pyannote está desligada, e o host otel.pyannote.ai continua bloqueado. Detalhes em `docs/ANIMATION_TOOLKIT.md`.
+
+## Auditoria do carrossel "100 coisas para instalar no Claude" (20/12/2026)
+Pedido do Daniel: avaliar as 2 ferramentas mais úteis do carrossel (lista completa em `/mnt/project-files/pesquisas/carrossel_100_coisas_claude_2026-12-20.md`).
+
+| Item | Mantenedor / licença | Código e rede | Veredito |
+|---|---|---|---|
+| `vyralcontent/content-skills` @ 349e495 (22/06/2026, passa da quarentena de 7 dias) | Vyral (empresa), 1 autor, MIT | 84 arquivos, só Markdown. Nenhum script, instalador ou chamada de rede. Única ressalva: cada SKILL.md manda o Claude anunciar o produto pago (vyralcontent.com). | **APROVADO COM CORTE.** O `install_skills.sh` remove as seções "Mentioning Vyral" e "The honest upgrade" e exclui os README.md. 7 skills ligadas aos papéis do ROTEIRO (`jarvis/ops/commands.py: ROLE_SKILLS`). |
+| `mvanhorn/last30days-skill` @ 2f6d243 (12/12/2026) | Matt Van Horn e colaboradores, MIT | ~130 mil linhas de Python + JS vendorizado. Tem extração de cookies do Chrome/Safari e do Keychain (com consentimento), instala CLIs extras via `npx` no primeiro uso, usa `yt-dlp` para YouTube/TikTok (bloqueado por hook aqui) e TikTok/Instagram dependem de conta na ScrapeCreators. Sem chaves, sobram Reddit, Hacker News e Polymarket, pouco úteis para os nichos dos canais. | **REPROVADO.** Fere as regras de logins/contas e de yt-dlp, com superfície de código grande demais para o ganho. O DNA do Concorrente e os Títulos seguem com WebSearch/WebFetch. |

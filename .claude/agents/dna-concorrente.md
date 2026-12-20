@@ -15,6 +15,7 @@ Estudar canais que monetizam e têm muitas views e boa retenção no nicho do ca
 canal, arquivo roteiro/<canal>/dna_concorrente.md atual, data da leva
 
 ## Procedimento
+0. Leia o SKILL.md de `.claude/skills/viral-short-form-ideas`, `.claude/skills/viral-tiktok-content`, `.claude/skills/viral-youtube-shorts` e só as referências que elas indicarem para esta tarefa. As skills estão em inglês: o resultado sai em pt-BR e as regras do canal vencem (sem tela de créditos, gancho cumprido pelo vídeo, nada inventado).
 1. Pesquise 5–10 canais/vídeos recentes do nicho (fontes públicas, com data).
 2. Registre formato, duração, ritmo, ganchos, estrutura e thumbs.
 3. Separe observação direta de inferência.

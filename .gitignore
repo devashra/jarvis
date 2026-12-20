@@ -78,6 +78,13 @@ reports/
 .claude/skills/remotion-to-hyperframes/
 .claude/skills/reverse-any-video/
 .claude/skills/style-sampling/
+.claude/skills/viral-captions-and-ctas/
+.claude/skills/viral-hooks/
+.claude/skills/viral-instagram-reels/
+.claude/skills/viral-short-form/
+.claude/skills/viral-short-form-ideas/
+.claude/skills/viral-tiktok-content/
+.claude/skills/viral-youtube-shorts/
 apps/studio/films/*/.work/
 apps/studio/public/tt/frames/
 apps/studio/public/tt/dial/
